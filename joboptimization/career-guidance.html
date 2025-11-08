@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance - CareerAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #1a365d;
+            --primary-teal: #319795;
+            --accent-green: #38a169;
+            --accent-amber: #d69e2e;
+            --accent-red: #e53e3e;
+            --neutral-light: #f7fafc;
+            --neutral-medium: #e2e8f0;
+            --text-dark: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-teal) 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-teal), var(--primary-navy));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-teal);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .career-node {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .career-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .skill-badge {
+            transition: all 0.2s ease;
+        }
+        
+        .skill-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .learning-path-item {
+            transition: all 0.3s ease;
+        }
+        
+        .learning-path-item:hover {
+            transform: translateX(4px);
+            background-color: rgba(49, 151, 149, 0.05);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .progress-indicator {
+            position: relative;
+        }
+        
+        .progress-indicator::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        
+        .progress-indicator:last-child::before {
+            display: none;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">CareerAI</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-sm font-medium">Dashboard</a>
+                        <a href="job-search.html" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-sm font-medium">Job Search</a>
+                        <a href="career-guidance.html" class="nav-link text-teal-600 px-3 py-2 text-sm font-medium border-b-2 border-teal-600">Career Guidance</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-medium">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Career Path Guidance</h1>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                    Discover your ideal career path, identify skill gaps, and create a personalized development plan with AI-powered insights.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Assessment -->
+    <section class="pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-card rounded-2xl p-8 mb-8 hover-lift">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Career Assessment Results</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Personality & Work Style -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">Your Work Style Profile</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Analytical Thinking</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-3">
+                                        <div class="bg-teal-500 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">High</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Creative Problem Solving</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-3">
+                                        <div class="bg-teal-500 h-2 rounded-full" style="width: 78%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">High</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Team Collaboration</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-3">
+                                        <div class="bg-teal-500 h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Very High</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Leadership Potential</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-3">
+                                        <div class="bg-amber-500 h-2 rounded-full" style="width: 67%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Moderate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Career Interests -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">Career Interests</h3>
+                        <div class="space-y-3">
+                            <div class="skill-badge px-4 py-2 bg-teal-100 text-teal-700 rounded-lg inline-block mr-2 mb-2">
+                                🚀 Technology Innovation
+                            </div>
+                            <div class="skill-badge px-4 py-2 bg-teal-100 text-teal-700 rounded-lg inline-block mr-2 mb-2">
+                                💡 Product Development
+                            </div>
+                            <div class="skill-badge px-4 py-2 bg-teal-100 text-teal-700 rounded-lg inline-block mr-2 mb-2">
+                                🎯 User Experience Design
+                            </div>
+                            <div class="skill-badge px-4 py-2 bg-teal-100 text-teal-700 rounded-lg inline-block mr-2 mb-2">
+                                📊 Data-Driven Decisions
+                            </div>
+                            <div class="skill-badge px-4 py-2 bg-teal-100 text-teal-700 rounded-lg inline-block mr-2 mb-2">
+                                🌟 Mentoring & Teaching
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-teal-50 rounded-lg">
+                            <h4 class="font-medium text-teal-800 mb-2">Recommended Career Paths</h4>
+                            <ul class="text-sm text-teal-700 space-y-1">
+                                <li>• Senior Software Engineer</li>
+                                <li>• Technical Product Manager</li>
+                                <li>• Engineering Team Lead</li>
+                                <li>• UX Engineering Specialist</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Path Visualization -->
+    <section class="pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-card rounded-2xl p-8 mb-8 hover-lift">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Your Career Progression Map</h2>
+                
+                <div class="relative">
+                    <!-- Career Path Nodes -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <!-- Current Position -->
+                        <div class="career-node glass-card rounded-xl p-6 text-center border-2 border-teal-500">
+                            <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Current Role</h3>
+                            <p class="text-gray-600 mb-2">Junior Developer</p>
+                            <p class="text-sm text-gray-500">2 years experience</p>
+                        </div>
+                        
+                        <!-- Next Position -->
+                        <div class="career-node glass-card rounded-xl p-6 text-center border-2 border-amber-300">
+                            <div class="w-16 h-16 bg-amber-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 4a1 1 0 011-1h12a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V8zm8 2a1 1 0 100 2h2a1 1 0 100-2h-2z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Target Role</h3>
+                            <p class="text-gray-600 mb-2">Senior Developer</p>
+                            <p class="text-sm text-gray-500">Ready in 12-18 months</p>
+                        </div>
+                        
+                        <!-- Future Position -->
+                        <div class="career-node glass-card rounded-xl p-6 text-center border-2 border-gray-300">
+                            <div class="w-16 h-16 bg-gray-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Future Goal</h3>
+                            <p class="text-gray-600 mb-2">Tech Lead</p>
+                            <p class="text-sm text-gray-500">3-5 years target</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Indicators -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="progress-indicator text-center">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-white text-sm font-bold">✓</span>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-1">Foundation Built</h4>
+                            <p class="text-sm text-gray-600">Core development skills established</p>
+                        </div>
+                        
+                        <div class="progress-indicator text-center">
+                            <div class="w-8 h-8 bg-amber-400 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-white text-sm font-bold">→</span>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-1">Skill Advancement</h4>
+                            <p class="text-sm text-gray-600">Advanced technologies and leadership</p>
+                        </div>
+                        
+                        <div class="progress-indicator text-center">
+                            <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-white text-sm font-bold">○</span>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-1">Leadership Role</h4>
+                            <p class="text-sm text-gray-600">Team management and architecture</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Gap Analysis -->
+    <section class="pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Skills Radar Chart -->
+                <div class="glass-card rounded-2xl p-8 hover-lift">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Skills Gap Analysis</h2>
+                    <div id="skills-radar-chart" style="height: 350px;"></div>
+                </div>
+                
+                <!-- Priority Skills -->
+                <div class="glass-card rounded-2xl p-8 hover-lift">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Priority Development Areas</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-red-200 rounded-lg p-4 bg-red-50">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-semibold text-red-800">System Architecture</h3>
+                                <span class="text-sm text-red-600 bg-red-100 px-2 py-1 rounded">Critical</span>
+                            </div>
+                            <p class="text-sm text-red-700 mb-3">
+                                Essential for senior roles. Focus on distributed systems and microservices.
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-red-600">Current Level: Beginner</span>
+                                <span class="text-xs text-red-600">Target: Advanced</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-amber-200 rounded-lg p-4 bg-amber-50">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-semibold text-amber-800">Team Leadership</h3>
+                                <span class="text-sm text-amber-600 bg-amber-100 px-2 py-1 rounded">High</span>
+                            </div>
+                            <p class="text-sm text-amber-700 mb-3">
+                                Management skills needed for tech lead positions. Focus on mentoring and project coordination.
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-amber-600">Current Level: Intermediate</span>
+                                <span class="text-xs text-amber-600">Target: Expert</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-teal-200 rounded-lg p-4 bg-teal-50">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-semibold text-teal-800">Cloud Technologies</h3>
+                                <span class="text-sm text-teal-600 bg-teal-100 px-2 py-1 rounded">Medium</span>
+                            </div>
+                            <p class="text-sm text-teal-700 mb-3">
+                                AWS/Azure expertise increasingly important. Focus on deployment and scaling.
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-teal-600">Current Level: Intermediate</span>
+                                <span class="text-xs text-teal-600">Target: Advanced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Recommendations -->
+    <section class="pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-card rounded-2xl p-8 hover-lift">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Personalized Learning Path</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Learning Timeline -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-6">6-Month Development Plan</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Month 1 -->
+                            <div class="learning-path-item border-l-4 border-teal-500 pl-6 pb-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-semibold text-gray-800">Month 1: Foundation Strengthening</h4>
+                                    <span class="text-sm text-teal-600 bg-teal-100 px-2 py-1 rounded">In Progress</span>
+                                </div>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Complete Advanced React Patterns course</li>
+                                    <li>• Build 2 complex web applications</li>
+                                    <li>• Study system design fundamentals</li>
+                                </ul>
+                                <div class="mt-3 flex items-center">
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mr-3">
+                                        <div class="bg-teal-500 h-2 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">65%</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Month 2-3 -->
+                            <div class="learning-path-item border-l-4 border-amber-400 pl-6 pb-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-semibold text-gray-800">Months 2-3: Architecture Focus</h4>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">Upcoming</span>
+                                </div>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Master microservices architecture</li>
+                                    <li>• Learn Docker and Kubernetes</li>
+                                    <li>• Contribute to open-source projects</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Month 4-5 -->
+                            <div class="learning-path-item border-l-4 border-gray-300 pl-6 pb-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-semibold text-gray-800">Months 4-5: Leadership Skills</h4>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">Planned</span>
+                                </div>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Take project management course</li>
+                                    <li>• Lead a small team project</li>
+                                    <li>• Practice technical mentoring</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Month 6 -->
+                            <div class="learning-path-item border-l-4 border-gray-300 pl-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-semibold text-gray-800">Month 6: Certification & Review</h4>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">Planned</span>
+                                </div>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• AWS Solutions Architect certification</li>
+                                    <li>• Update resume and portfolio</li>
+                                    <li>• Apply for senior positions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommended Resources -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-6">Recommended Resources</h3>
+                        
+                        <div class="space-y-4">
+                            <!-- Courses -->
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-3">Online Courses</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 011.488.743 1 1 0 01-.288.712L7.8 11.64a1 1 0 00-.552.894v.822a1 1 0 00.276.774l3.5 3.5a1 1 0 001.414 0l3.5-3.5a1 1 0 00.276-.774v-.822a1 1 0 00-.552-.894l-2.048-2.048a1 1 0 01-.288-.712 1 1 0 011.488-.743l4 1.714a.999.999 0 01.356.257l3.356 1.17a1 1 0 000-1.84l-7-3z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h5 class="font-medium text-gray-800 text-sm">System Design Fundamentals</h5>
+                                            <p class="text-xs text-gray-600">Educative.io • 6 weeks</p>
+                                        </div>
+                                        <span class="text-xs text-teal-600 bg-teal-100 px-2 py-1 rounded">Recommended</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 011.488.743 1 1 0 01-.288.712L7.8 11.64a1 1 0 00-.552.894v.822a1 1 0 00.276.774l3.5 3.5a1 1 0 001.414 0l3.5-3.5a1 1 0 00.276-.774v-.822a1 1 0 00-.552-.894l-2.048-2.048a1 1 0 01-.288-.712 1 1 0 011.488-.743l4 1.714a.999.999 0 01.356.257l3.356 1.17a1 1 0 000-1.84l-7-3z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h5 class="font-medium text-gray-800 text-sm">AWS Certified Developer</h5>
+                                            <p class="text-xs text-gray-600">AWS Training • 8 weeks</p>
+                                        </div>
+                                        <span class="text-xs text-amber-600 bg-amber-100 px-2 py-1 rounded">Priority</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Books -->
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-3">Essential Reading</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-3">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h5 class="font-medium text-gray-800 text-sm">Designing Data-Intensive Applications</h5>
+                                            <p class="text-xs text-gray-600">Martin Kleppmann</p>
+                                        </div>
+                                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">Architecture</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center mr-3">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h5 class="font-medium text-gray-800 text-sm">The Manager's Path</h5>
+                                            <p class="text-xs text-gray-600">Camille Fournier</p>
+                                        </div>
+                                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">Leadership</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Insights -->
+    <section class="pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-card rounded-2xl p-8 hover-lift">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Market Insights & Trends</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Salary Trends -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">Salary Trends for Your Target Role</h3>
+                        <div id="salary-trends-chart" style="height: 300px;"></div>
+                    </div>
+                    
+                    <!-- Skill Demand -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">In-Demand Skills</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-800">React/Next.js</h4>
+                                    <p class="text-sm text-gray-600">Frontend frameworks</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-teal-600">+23%</div>
+                                    <div class="text-xs text-gray-500">Growth</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Cloud Architecture</h4>
+                                    <p class="text-sm text-gray-600">AWS, Azure, GCP</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-teal-600">+31%</div>
+                                    <div class="text-xs text-gray-500">Growth</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-800">DevOps Practices</h4>
+                                    <p class="text-sm text-gray-600">CI/CD, Docker, K8s</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-teal-600">+28%</div>
+                                    <div class="text-xs text-gray-500">Growth</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Machine Learning</h4>
+                                    <p class="text-sm text-gray-600">AI/ML integration</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-teal-600">+45%</div>
+                                    <div class="text-xs text-gray-500">Growth</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Geographic Opportunities -->
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4">Top Hiring Markets</h3>
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-2xl font-bold text-teal-600 mb-1">San Francisco</div>
+                            <div class="text-sm text-gray-600">2,340 openings</div>
+                            <div class="text-xs text-gray-500 mt-1">Avg: $125k</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-2xl font-bold text-teal-600 mb-1">New York</div>
+                            <div class="text-sm text-gray-600">1,890 openings</div>
+                            <div class="text-xs text-gray-500 mt-1">Avg: $115k</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-2xl font-bold text-teal-600 mb-1">Seattle</div>
+                            <div class="text-sm text-gray-600">1,567 openings</div>
+                            <div class="text-xs text-gray-500 mt-1">Avg: $120k</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-2xl font-bold text-teal-600 mb-1">Austin</div>
+                            <div class="text-sm text-gray-600">1,234 openings</div>
+                            <div class="text-xs text-gray-500 mt-1">Avg: $105k</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold gradient-text mb-4">CareerAI</h3>
+                <p class="text-gray-200 max-w-2xl mx-auto">
+                    Empowering students and professionals with AI-driven career optimization tools for resume analysis, job matching, and career guidance.
+                </p>
+            </div>
+            <div class="border-t border-gray-600 pt-8">
+                <p class="text-gray-400">© 2024 CareerAI. All rights reserved. Built with advanced AI technology for career success.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

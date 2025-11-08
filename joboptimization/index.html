@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI - AI-Powered Career Coaching Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #1a365d;
+            --primary-teal: #319795;
+            --accent-green: #38a169;
+            --accent-amber: #d69e2e;
+            --accent-red: #e53e3e;
+            --neutral-light: #f7fafc;
+            --neutral-medium: #e2e8f0;
+            --text-dark: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-teal) 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-teal), var(--primary-navy));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+        }
+        
+        .upload-zone {
+            border: 2px dashed var(--primary-teal);
+            transition: all 0.3s ease;
+        }
+        
+        .upload-zone:hover {
+            border-color: var(--accent-green);
+            background-color: rgba(56, 161, 105, 0.05);
+        }
+        
+        .skill-bar {
+            transition: width 1s ease-in-out;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-teal);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="text-gray-800">
+    <!-- Background Animation -->
+    <div id="background-animation" class="hero-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">CareerAI</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-sm font-medium">Dashboard</a>
+                        <a href="job-search.html" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-sm font-medium">Job Search</a>
+                        <a href="career-guidance.html" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-sm font-medium">Career Guidance</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-medium">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 splitting-text" data-splitting>
+                    Optimize Your Career Journey with AI
+                </h1>
+                <p class="text-xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                    Leverage advanced AI technology to analyze your resume, match you with perfect opportunities, and guide your career path to success.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('resume-analyzer')" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                        Analyze My Resume
+                    </button>
+                    <button onclick="scrollToSection('job-matching')" class="border-2 border-white text-white hover:bg-white hover:text-gray-800 px-8 py-3 rounded-lg font-semibold transition-all duration-300">
+                        Find Jobs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Resume Analyzer Section -->
+    <section id="resume-analyzer" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">AI Resume Analyzer</h2>
+                <p class="text-xl text-gray-200">Get instant feedback and optimization suggestions powered by AI</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Upload Zone -->
+                <div class="glass-card rounded-2xl p-8 hover-lift">
+                    <div class="upload-zone rounded-xl p-12 text-center cursor-pointer" onclick="handleResumeUpload()">
+                        <div class="mb-6">
+                            <svg class="mx-auto h-16 w-16 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-2">Upload Your Resume</h3>
+                        <p class="text-gray-600 mb-4">Drag and drop your PDF resume or click to browse</p>
+                        <button class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                            Choose File
+                        </button>
+                    </div>
+                    
+                    <div id="resume-preview" class="mt-6 hidden">
+                        <div class="bg-gray-50 rounded-lg p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <svg class="h-8 w-8 text-red-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-gray-800">john_doe_resume.pdf</p>
+                                    <p class="text-sm text-gray-500">2.3 MB</p>
+                                </div>
+                            </div>
+                            <button onclick="removeResume()" class="text-red-500 hover:text-red-700">
+                                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Results -->
+                <div class="glass-card rounded-2xl p-8 hover-lift">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Resume Analysis</h3>
+                    
+                    <!-- Overall Score -->
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h4 class="text-lg font-medium text-gray-700">Overall Score</h4>
+                            <p class="text-sm text-gray-500">Based on ATS compatibility and best practices</p>
+                        </div>
+                        <div class="relative">
+                            <svg class="progress-ring w-20 h-20" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" stroke="#e2e8f0" stroke-width="8" fill="none"/>
+                                <circle id="score-circle" cx="60" cy="60" r="50" stroke="#319795" stroke-width="8" fill="none" 
+                                        stroke-dasharray="314" stroke-dashoffset="94" stroke-linecap="round"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span id="score-text" class="text-2xl font-bold text-teal-600">72</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analysis -->
+                    <div class="space-y-6">
+                        <div class="analysis-item">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-gray-700">ATS Compatibility</span>
+                                <span class="text-sm text-green-600 font-medium">Excellent</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-green-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-item">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-gray-700">Keyword Optimization</span>
+                                <span class="text-sm text-amber-600 font-medium">Good</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-amber-500 h-2 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-item">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-gray-700">Format & Structure</span>
+                                <span class="text-sm text-red-600 font-medium">Needs Work</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-red-500 h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Improvement Suggestions -->
+                    <div class="mt-8 p-4 bg-teal-50 rounded-lg">
+                        <h5 class="font-medium text-teal-800 mb-3">Key Improvements</h5>
+                        <ul class="space-y-2 text-sm text-teal-700">
+                            <li class="flex items-center">
+                                <svg class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Add quantifiable achievements to experience section
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Include industry-specific keywords
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Optimize summary statement
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Matching Section -->
+    <section id="job-matching" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">Smart Job Matching</h2>
+                <p class="text-xl text-gray-200">AI-powered job recommendations based on your skills and preferences</p>
+            </div>
+
+            <!-- Skills Assessment -->
+            <div class="glass-card rounded-2xl p-8 mb-8 hover-lift">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6">Skills Assessment</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-medium text-gray-700 mb-4">Technical Skills</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">JavaScript</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                        <div class="skill-bar bg-teal-500 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Expert</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">React</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                        <div class="skill-bar bg-teal-500 h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Advanced</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Python</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                        <div class="skill-bar bg-amber-500 h-2 rounded-full" style="width: 60%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Intermediate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-medium text-gray-700 mb-4">Soft Skills</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Communication</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                        <div class="skill-bar bg-teal-500 h-2 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Expert</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Leadership</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                        <div class="skill-bar bg-teal-500 h-2 rounded-full" style="width: 80%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Advanced</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Problem Solving</span>
+                                <div class="flex items-center">
+                                    <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                        <div class="skill-bar bg-teal-500 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Expert</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Recommendations -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-xl p-6 hover-lift cursor-pointer" onclick="viewJobDetails('frontend-dev')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800">Frontend Developer</h4>
+                            <p class="text-gray-600">TechCorp Inc.</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-teal-600">92%</div>
+                            <div class="text-xs text-gray-500">Match</div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">React</span>
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">JavaScript</span>
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">CSS</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">$75,000 - $95,000</p>
+                        <p class="text-sm text-gray-500">San Francisco, CA (Remote)</p>
+                    </div>
+                    <button class="w-full bg-teal-600 hover:bg-teal-700 text-white py-2 rounded-lg font-medium transition-colors">
+                        Apply Now
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 hover-lift cursor-pointer" onclick="viewJobDetails('fullstack-dev')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800">Full Stack Developer</h4>
+                            <p class="text-gray-600">Innovation Labs</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-teal-600">88%</div>
+                            <div class="text-xs text-gray-500">Match</div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">Node.js</span>
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">React</span>
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">MongoDB</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">$80,000 - $110,000</p>
+                        <p class="text-sm text-gray-500">New York, NY (Hybrid)</p>
+                    </div>
+                    <button class="w-full bg-teal-600 hover:bg-teal-700 text-white py-2 rounded-lg font-medium transition-colors">
+                        Apply Now
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 hover-lift cursor-pointer" onclick="viewJobDetails('ui-engineer')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800">UI Engineer</h4>
+                            <p class="text-gray-600">Design Studio</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-teal-600">85%</div>
+                            <div class="text-xs text-gray-500">Match</div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">JavaScript</span>
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">CSS</span>
+                            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded">Figma</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">$70,000 - $90,000</p>
+                        <p class="text-sm text-gray-500">Los Angeles, CA (Remote)</p>
+                    </div>
+                    <button class="w-full bg-teal-600 hover:bg-teal-700 text-white py-2 rounded-lg font-medium transition-colors">
+                        Apply Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Metrics Dashboard -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">Your Progress Dashboard</h2>
+                <p class="text-xl text-gray-200">Track your career optimization journey</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="glass-card rounded-xl p-6 text-center hover-lift">
+                    <div class="text-3xl font-bold text-teal-600 mb-2">24</div>
+                    <div class="text-gray-600">Jobs Applied</div>
+                    <div class="text-sm text-green-600 mt-1">+3 this week</div>
+                </div>
+                <div class="glass-card rounded-xl p-6 text-center hover-lift">
+                    <div class="text-3xl font-bold text-teal-600 mb-2">8</div>
+                    <div class="text-gray-600">Interviews Scheduled</div>
+                    <div class="text-sm text-green-600 mt-1">+2 this week</div>
+                </div>
+                <div class="glass-card rounded-xl p-6 text-center hover-lift">
+                    <div class="text-3xl font-bold text-teal-600 mb-2">92%</div>
+                    <div class="text-gray-600">Resume Score</div>
+                    <div class="text-sm text-green-600 mt-1">+15% improvement</div>
+                </div>
+                <div class="glass-card rounded-xl p-6 text-center hover-lift">
+                    <div class="text-3xl font-bold text-teal-600 mb-2">3</div>
+                    <div class="text-gray-600">Job Offers</div>
+                    <div class="text-sm text-green-600 mt-1">1 pending decision</div>
+                </div>
+            </div>
+
+            <!-- Progress Chart -->
+            <div class="glass-card rounded-2xl p-8 hover-lift">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6">Application Success Trends</h3>
+                <div id="progress-chart" style="height: 300px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold gradient-text mb-4">CareerAI</h3>
+                <p class="text-gray-200 max-w-2xl mx-auto">
+                    Empowering students and professionals with AI-driven career optimization tools for resume analysis, job matching, and career guidance.
+                </p>
+            </div>
+            <div class="border-t border-gray-600 pt-8">
+                <p class="text-gray-400">© 2024 CareerAI. All rights reserved. Built with advanced AI technology for career success.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
